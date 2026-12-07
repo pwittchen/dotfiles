@@ -22,3 +22,15 @@ togglehidden() {
   fi
   killall Finder
 }
+
+# opens claude-aif while running claude in the aif work dirs
+claude() {
+  local dir="${PWD:A:l}" work="$HOME/development/wrk/ai-forecast"
+  work="${work:l}"
+  if [[ "$dir" == "$work" || "$dir" == "$work"/* ]]; then
+    print -P "%F{yellow}→ ai-forecast work dir, starting claude-aif%f" >&2
+    command claude-aif "$@"
+  else
+    command claude "$@"
+  fi
+}

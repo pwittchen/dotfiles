@@ -31,7 +31,7 @@ export PATH=$PATH:$GOPATH/bin
 export PATH=$PATH:$ANDROID/tools/bin:$ANDROID/platform-tools:$ANDROID/emulator
 export PATH="$PATH:/Users/pw/.lmstudio/bin"
 export PATH="$PATH:/Users/pw/.local/bin"
-export PATH="$BUN_INSTALL/bin:$PATH"
+export PATH="$PATH:$BUN_INSTALL/bin"
 
 # my custom aliases and functions
 . $HOME/.func.sh
@@ -56,6 +56,3 @@ fpath=(/Users/pw/.docker/completions $fpath) && autoload -Uz compinit && compini
 
 # jrs
 source <(jrs completions zsh)
-
-# opencode
-export PATH=/Users/pw/.opencode/bin:$PATH
