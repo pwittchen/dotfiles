@@ -28,7 +28,9 @@ claude() {
   local dir="${PWD:A:l}" work="$HOME/development/wrk/ai-forecast"
   work="${work:l}"
   if [[ "$dir" == "$work" || "$dir" == "$work"/* ]]; then
-    print -P "%F{yellow}→ ai-forecast work dir, starting claude-aif%f" >&2
+    print -nP "%F{yellow}→ ai-forecast work dir, press Enter to start claude-aif (Ctrl+C to cancel)%f" >&2
+    read -rs || return 1
+    print >&2
     # same as ~/.local/bin/claude-aif, but without the extra bash wrapper process
     CLAUDE_CONFIG_DIR="$HOME/.claude-aif" command claude "$@"
   else
